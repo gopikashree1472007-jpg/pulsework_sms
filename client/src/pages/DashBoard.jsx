@@ -1,6 +1,6 @@
 import React from 'react'
 import StudentCard from '../components/StudentCard'
-import StudentForm from '../components/StudentForm'
+import StudentForm from '../components/Studentform'
 import StudentDetails from '../components/StudentDetails'
 import {useEffect,useState} from 'react'
 import socket from '../services/socket'
