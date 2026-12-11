@@ -1,28 +1,28 @@
-import mongoose, { mongoosePopulatedDocumentMarker } from "mongoose";
+import mongoose from "mongoose";
 
-// Connect to test database
+// Connect to MongoDB test database
 export const connectTestDB = async () => {
-    const mongoURI = process.env.MONGO_URI;
 
-    if(!mongoURI) {
-        throw new Error ("MONGO_URI is missing");
-    }
+  const mongoURI = process.env.MONGO_URI;
 
-    await mongoose.connect(mongoURI, {
-        serverSelectionTimeoutMS: 10000
-    });
+  if (!mongoURI) {
+    throw new Error("MONGO_URI is missing");
+  }
 
-    console.log("Test database connected");
+  await mongoose.connect(mongoURI, {
+    serverSelectionTimeoutMS: 10000
+  });
+
+  console.log("Test database connected");
 };
 
-// Clear test data
+// Clear test data before each test
 export const clearTestDB = async () => {
-    await mongoose.connection.dropDatabase();
+  await mongoose.connection.dropDatabase();
 };
 
-// Disconnect after testing
+// Disconnect after all tests
 export const closeTestDB = async () => {
-    await mongoose.disconnect();
-
-    console.log("Test database disconnected");
+  await mongoose.disconnect();
+  console.log("Test database disconnected");
 };
